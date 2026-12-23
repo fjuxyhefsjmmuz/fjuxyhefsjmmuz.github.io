@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>精京影业_电影投资制作发行_影视IP开发与院线发行</title>
+<meta name="description" content="精京影业是一家专注华语电影投资、制作与院线发行的影视公司，提供影视IP开发、剧本孵化、拍摄制作与衍生授权服务，立足北京面向全国。">
+<meta name="keywords" content="精京影业,电影投资制作发行,影视IP开发,院线电影发行,影视公司,华语电影,电影制作公司">
+<meta property="og:title" content="精京影业_电影投资制作发行_影视IP开发与院线发行">
+<meta property="og:description" content="精京影业专注华语电影投资、制作与发行，覆盖IP孵化、剧本开发、拍摄制作、宣发上映与衍生授权全链路。">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://www.jingjingfilm.example/">
+<style>
+:root{
+  --brand:#123a63;
+  --brand-2:#1c5a94;
+  --accent:#d9853b;
+  --accent-soft:#f4e3d0;
+  --ink:#1a1f26;
+  --ink-2:#44505f;
+  --line:#dfe4ec;
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 8px 24px rgba(18,58,99,.08);
+  --shadow-lg:0 18px 44px rgba(18,58,99,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.75;
+  font-size:clamp(15px,.4vw + 14px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{color:var(--accent)}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+h2{font-size:clamp(22px,2.2vw + 12px,34px)}
+h3{font-size:clamp(18px,1vw + 14px,22px)}
+p{margin:0 0 1em}
+ul{margin:0;padding-left:1.15em}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+::selection{background:var(--accent);color:#fff}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;gap:1rem;padding:.7rem 0}
+.logo{font-size:clamp(19px,1.6vw + 12px,24px);font-weight:800;letter-spacing:.06em;color:var(--brand)}
+.logo span{color:var(--accent)}
+.nav{margin-left:auto;display:flex;gap:.2rem;flex-wrap:wrap}
+.nav a{
+  padding:.45rem .8rem;border-radius:999px;color:var(--ink-2);font-size:.95rem;
+  transition:background .25s,color .25s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--accent-soft);color:var(--brand)}
+.nav-toggle{
+  margin-left:auto;display:none;background:var(--brand);color:#fff;border:0;
+  border-radius:10px;padding:.5rem .85rem;font-size:.95rem;cursor:pointer;
+}
+@media (max-width:860px){
+  .nav-toggle{display:block}
+  .nav{
+    width:100%;margin-left:0;display:none;flex-direction:column;gap:.15rem;
+    padding:.5rem 0 .8rem;border-top:1px solid var(--line);
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.6rem .8rem;background:var(--bg)}
+  .nav-bar{flex-wrap:wrap}
+}
+
+/* hero */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:linear-gradient(115deg,#0d2b4a 0%,#123a63 45%,#1c5a94 100%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 78% 22%,rgba(217,133,59,.35),transparent 55%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:2.4rem;align-items:center;padding:clamp(2.6rem,6vw,5rem) 0}
+.hero h1{font-size:clamp(28px,3.4vw + 14px,50px);letter-spacing:.02em}
+.hero h1 em{font-style:normal;color:#ffb877}
+.hero p.lead{font-size:clamp(16px,0.8vw + 14px,19px);color:#dce8f5;max-width:44ch}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+.btn{
+  display:inline-block;padding:.75rem 1.5rem;border-radius:999px;font-weight:600;
+  transition:transform .2s,box-shadow .25s,background .25s,color .25s;cursor:pointer;border:0;
+  font-size:.98rem;
+}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 22px rgba(217,133,59,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(217,133,59,.45);color:#fff}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);color:#fff}
+.hero-figure{border-radius:18px;overflow:hidden;box-shadow:var(--shadow-lg);border:6px solid rgba(255,255,255,.12)}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;padding:1.4rem 0 2.2rem}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:var(--radius);padding:1rem;text-align:center}
+.stat b{display:block;font-size:clamp(20px,1.6vw + 12px,28px);color:#ffb877}
+.stat small{color:#cfe0f2;font-size:.85rem}
+@media (max-width:860px){
+  .hero-inner{grid-template-columns:1fr;padding:2rem 0 1rem}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+
+/* sections */
+section{padding:clamp(2.6rem,5vw,4.6rem) 0}
+.sec-head{max-width:64ch;margin-bottom:2rem}
+.sec-head .kicker{
+  display:inline-block;font-size:.82rem;letter-spacing:.18em;color:var(--accent);
+  background:var(--accent-soft);padding:.28rem .8rem;border-radius:999px;margin-bottom:.8rem;font-weight:700;
+}
+.sec-head p{color:var(--ink-2)}
+.alt-bg{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.4rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;transition:transform .3s,box-shadow .3s,border-color .3s;display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:#c6d7ea}
+.card-img{aspect-ratio:16/10;overflow:hidden;background:#eef2f7}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .card-img img{transform:scale(1.06)}
+.card-body{padding:1.15rem 1.2rem 1.3rem;flex:1;display:flex;flex-direction:column}
+.card-body h3{margin-bottom:.4rem}
+.card-body p{color:var(--ink-2);font-size:.94rem;margin-bottom:.9rem}
+.tag{
+  display:inline-block;font-size:.76rem;padding:.16rem .6rem;border-radius:999px;
+  background:#eaf1f9;color:var(--brand-2);margin:0 .35rem .5rem 0;
+}
+.meta{font-size:.82rem;color:#78859a;margin-top:auto}
+
+/* filter bar */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1.6rem}
+.chip{
+  background:#fff;border:1px solid var(--line);color:var(--ink-2);padding:.42rem 1rem;
+  border-radius:999px;cursor:pointer;font-size:.9rem;transition:all .22s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{
+  margin-left:auto;display:flex;align-items:center;gap:.4rem;background:#fff;
+  border:1px solid var(--line);border-radius:999px;padding:.25rem .3rem .25rem .9rem;
+}
+.search-box input{border:0;outline:0;background:transparent;font-size:.92rem;width:14rem;color:var(--ink)}
+.search-box button{background:var(--brand);color:#fff;border:0;border-radius:999px;padding:.35rem .85rem;cursor:pointer;font-size:.85rem}
+.empty-note{display:none;padding:1.2rem;background:#fff;border:1px dashed var(--line);border-radius:var(--radius);color:var(--ink-2)}
+.empty-note.show{display:block}
+@media (max-width:600px){.search-box{margin-left:0;width:100%}.search-box input{width:100%}}
+
+/* timeline */
+.timeline{border-left:3px solid var(--accent);margin-left:.6rem;padding-left:1.6rem;list-style:none}
+.timeline li{position:relative;padding-bottom:1.6rem}
+.timeline li::before{
+  content:"";position:absolute;left:-2.16rem;top:.5rem;width:13px;height:13px;border-radius:50%;
+  background:var(--accent);border:3px solid #fff;box-shadow:0 0 0 2px var(--accent-soft);
+}
+.timeline strong{display:block;color:var(--brand);font-size:1.02rem}
+.timeline span{font-size:.86rem;color:#78859a;letter-spacing:.08em}
+
+/* split block */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center}
+.split figure{margin:0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.split figure img{aspect-ratio:5/4;object-fit:cover;width:100%}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+
+/* engagement */
+.engage{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}
+.mini-btn{
+  display:inline-flex;align-items:center;gap:.4rem;background:#fff;border:1px solid var(--line);
+  border-radius:999px;padding:.4rem .95rem;font-size:.88rem;color:var(--ink-2);cursor:pointer;transition:all .22s;
+}
+.mini-btn:hover{border-color:var(--brand-2);color:var(--brand-2)}
+.mini-btn.liked{background:#fdeee0;border-color:var(--accent);color:#b96a1f}
+.mini-btn.saved{background:#e7f0fa;border-color:var(--brand-2);color:var(--brand)}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius);margin-bottom:.8rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;padding:1rem 1.2rem;font-size:1rem;
+  font-weight:600;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{color:var(--brand-2)}
+.faq-q .ico{color:var(--accent);font-size:1.2rem;transition:transform .25s}
+.faq-item.open .faq-q .ico{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 1.2rem;color:var(--ink-2);font-size:.95rem}
+.faq-item.open .faq-a{max-height:320px;padding-bottom:1.1rem}
+
+/* footer */
+.site-footer{background:#0e2a45;color:#c7d7e7;padding:clamp(2.2rem,4vw,3.4rem) 0 1.4rem;margin-top:0}
+.footer-grid{display:grid;grid-template-columns:1.4fr .8fr .8fr .9fr;gap:1.8rem}
+.site-footer h4{color:#fff;font-size:1rem;margin:0 0 .8rem}
+.site-footer a{color:#c7d7e7}
+.site-footer a:hover{color:#ffb877}
+.site-footer ul{list-style:none;padding:0}
+.site-footer li{margin-bottom:.42rem;font-size:.92rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.1rem;font-size:.84rem;color:#8fa8c0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+@media (max-width:860px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.footer-grid{grid-template-columns:1fr}}
+
+/* toast & top */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:var(--brand);color:#fff;padding:.7rem 1.3rem;border-radius:999px;font-size:.9rem;
+  box-shadow:var(--shadow-lg);transition:opacity .3s,transform .3s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.to-top{
+  position:fixed;right:1.2rem;bottom:1.2rem;z-index:80;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.1rem;opacity:0;pointer-events:none;
+  transition:opacity .3s,transform .3s,background .25s;box-shadow:var(--shadow-lg);
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--accent);transform:translateY(-3px)}
+.hidden{display:none !important}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"精京影业",
+  "alternateName":"JingJing Pictures",
+  "url":"https://www.jingjingfilm.example/",
+  "description":"精京影业专注华语电影投资、制作与院线发行，覆盖影视IP开发、剧本孵化、拍摄制作、宣发上映与衍生授权全链路。",
+  "foundingDate":"2011",
+  "address":{"@type":"PostalAddress","addressLocality":"北京市朝阳区","addressCountry":"CN"},
+  "areaServed":"中国大陆",
+  "sameAs":["https://www.jingjingfilm.example/about","https://www.jingjingfilm.example/films"]
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top">精京<span>影业</span></a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav">菜单</button>
+    <nav class="nav" id="primaryNav" aria-label="主导航">
+      <a href="#about">关于我们</a>
+      <a href="#business">核心业务</a>
+      <a href="#works">代表作品</a>
+      <a href="#process">制作流程</a>
+      <a href="#news">影业动态</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">合作联系</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-inner">
+      <div>
+        <p class="sec-head" style="margin:0;color:#ffb877;letter-spacing:.2em;font-size:.82rem;font-weight:700">华语电影 · 全链路出品</p>
+        <h1 id="heroTitle">精京影业：让好故事走进<em>每一块银幕</em></h1>
+        <p class="lead">精京影业成立于北京，是一家集电影投资、剧本孵化、拍摄制作与院线发行于一体的综合影视公司，长期深耕现实题材、类型喜剧与家庭温情故事，为观众与合作伙伴提供稳定可靠的电影投资制作发行服务。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#works">浏览代表作</a>
+          <a class="btn btn-ghost" href="#contact">洽谈项目合作</a>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=900&q=70" alt="精京影业电影拍摄现场，摄制组正在搭建摄影机轨道" loading="lazy" width="900" height="675">
+      </figure>
+    </div>
+    <div class="wrap stats" role="list">
+      <div class="stat" role="listitem"><b>14年</b><small>影视行业深耕</small></div>
+      <div class="stat" role="listitem"><b>60+</b><small>参与出品影片</small></div>
+      <div class="stat" role="listitem"><b>42亿</b><small>累计票房成绩</small></div>
+      <div class="stat" role="listitem"><b>9项</b><small>影视类专业荣誉</small></div>
+    </div>
+  </section>
+
+  <section id="about" class="alt-bg" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">关于精京影业</span>
+        <h2 id="aboutTitle">一家把剧本放在第一位的电影公司</h2>
+        <p>从2011年在北京朝阳成立第一家工作室至今，精京影业始终相信：影视投资制作发行的胜负不在开机仪式，而在开机前那三百个被反复打磨的日夜。公司以“内容先行、制片透明、发行协同”为原则，建立了从故事开发到院线落地的完整体系。</p>
+      </div>
+      <div class="split">
+        <div>
+          <h3>我们坚持的三件事</h3>
+          <ul>
+            <li><strong>剧本否决权。</strong>精京影业在项目立项阶段设置三道剧本评审，任何一部影片在剧本未通过内部终审前不得进入融资环节。</li>
+            <li><strong>制片数据化。</strong>拍摄期每日成本、进度与素材质量以看板形式同步给投资方，做到影视投资过程可见、风险可控。</li>
+            <li><strong>发行前置。</strong>精京影业的发行团队从剧本阶段即介入，提前规划档期、受众画像与宣发资源，让院线电影发行不再被动。</li>
+          </ul>
+          <p>目前公司在北京与上海设有常驻制片团队，与多家院线、流媒体平台及海外发行代理保持长期合作，能够在不同规模预算下灵活组合制作与宣发资源，为影视IP开发的持续化落地提供支撑。</p>
+          <div class="engage">
+            <button class="mini-btn" id="likeBtn" aria-pressed="false">👍 点赞 <span id="likeCount">326</span></button>
+            <button class="mini-btn" id="saveBtn" aria-pressed="false">☆ 收藏公司主页</button>
+            <button class="mini-btn" id="copyBtn">🔗 复制链接</button>
+          </div>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=70" alt="精京影业放映厅内景，观众正在观看院线电影试映" loading="lazy" width="900" height="720">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="business" aria-labelledby="bizTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">核心业务</span>
+        <h2 id="bizTitle">精京影业的四大业务板块</h2>
+        <p>围绕电影投资制作发行这一主线，精京影业将服务拆分为可独立签约、也可组合推进的四个板块，覆盖影视项目从概念到长尾变现的完整生命周期。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1512070679279-8988d32161be?auto=format&fit=crop&w=700&q=70" alt="精京影业编剧团队在会议室进行剧本围读与情节讨论" loading="lazy" width="700" height="438"></div>
+          <div class="card-body">
+            <span class="tag">影视IP开发</span>
+            <h3>IP孵化与剧本开发</h3>
+            <p>从小说、真实事件与原创故事出发，完成影视IP开发、故事大纲、分场剧本与拍摄本的完整转化。精京影业每年推进约十二个开发项目，其中三到四个进入拍摄阶段。</p>
+            <p class="meta">开发周期：6—18个月</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1500917293891-ef795e70e1f6?auto=format&fit=crop&w=700&q=70" alt="电影摄影棚内的灯光与摄影机，精京影业正在拍摄实景镜头" loading="lazy" width="700" height="438"></div>
+          <div class="card-body">
+            <span class="tag">拍摄制作</span>
+            <h3>电影投资与拍摄制作</h3>
+            <p>精京影业具备主控出品、联合出品与承制服务三种合作模式，配备专职制片、统筹与后期管理团队，为投资方提供预算编制、进度管控与成片质量把关。</p>
+            <p class="meta">单项目预算：800万—1.2亿元</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?auto=format&fit=crop&w=700&q=70" alt="影院排片大屏与观众入场通道，精京影业院线发行现场" loading="lazy" width="700" height="438"></div>
+          <div class="card-body">
+            <span class="tag">院线发行</span>
+            <h3>院线发行与院线协同</h3>
+            <p>精京影业的发行团队负责排片沟通、路演组织与票务平台资源对接，帮助影片在重点档期获得合理排片空间。院线电影发行之外，同步推进海外电影节送选与版权销售。</p>
+            <p class="meta">覆盖城市：全国一二线为主</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1524712245354-2c4e5e7121c0?auto=format&fit=crop&w=700&q=70" alt="电影海报与衍生周边陈列，精京影业影视衍生授权产品展示" loading="lazy" width="700" height="438"></div>
+          <div class="card-body">
+            <span class="tag">衍生与版权</span>
+            <h3>版权运营与衍生授权</h3>
+            <p>影片下映后，精京影业继续推进流媒体版权分销、电视版授权与品牌联名，让一个电影项目的价值在银幕之外持续延展，为影视IP开发形成第二增长曲线。</p>
+            <p class="meta">合作类型：流媒体 / 品牌 / 文旅</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="works" class="alt-bg" aria-labelledby="worksTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">代表作品</span>
+        <h2 id="worksTitle">精京影业作品片单</h2>
+        <p>以下片单涵盖近五年由精京影业主控或联合出品的院线电影与网络电影。可用标签筛选类型，或输入片名关键词检索。</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="影片筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="剧情">剧情</button>
+        <button class="chip" data-filter="喜剧">喜剧</button>
+        <button class="chip" data-filter="家庭">家庭</button>
+        <button class="chip" data-filter="动作">动作</button>
+        <div class="search-box">
+          <input type="search" id="workSearch" placeholder="搜索片名或类型…" aria-label="搜索影片">
+          <button type="button" id="searchBtn">搜索</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="workGrid">
+        <article class="card work-card" data-type="剧情" data-name="长夜将明">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?auto=format&fit=crop&w=700&q=70" alt="电影《长夜将明》剧照，夜间城市街道上的主角背影" loading="lazy" width="700" height="438"></div>
+          <div class="card-body">
+            <span class="tag">剧情</span>
+            <h3>长夜将明</h3>
+            <p>以小城夜班公交司机为主角，讲述一个被误判的普通人如何在漫长黑夜里找回尊严。精京影业主控出品并负责院线发行。</p>
+            <p class="meta">2023 · 院线电影 · 票房 3.8亿</p>
+          </div>
+        </article>
+        <article class="card work-card" data-type="喜剧" data-name="三分熟的人生">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=700&q=70" alt="电影《三分熟的人生》剧照，餐厅内两位演员对戏" loading="lazy" width="700" height="438"></div>
+          <div class="card-body">
+            <span class="tag">喜剧</span>
+            <h3>三分熟的人生</h3>
+            <p>三个合租青年误打误撞开起一间深夜小馆，用荒诞日常讲都市人的自我和解。影片是精京影业喜剧赛道的代表作之一。</p>
+            <p class="meta">2024 · 院线电影 · 票房 5.6亿</p>
+          </div>
+        </article>
+        <article class="card work-card" data-type="家庭" data-name="河岸有灯">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1441057206919-63d19fac2369?auto=format&fit=crop&w=700&q=70" alt="电影《河岸有灯》剧照，河边码头的黄昏全景" loading="lazy" width="700" height="438"></div>
+          <div class="card-body">
+            <span class="tag">家庭</span>
+            <h3>河岸有灯</h3>
+            <p>一对父女在老家码头重开旧书店，影片以克制的镜头记录小城家庭的情感修复，入选多个电影展映单元。</p>
+            <p class="meta">2022 · 院线电影 · 票房 1.9亿</p>
+          </div>
+        </article>
+        <article class="card work-card" data-type="动作" data-name="逆风追车">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1504450758481-7338eba7524a?auto=format&fit=crop&w=700&q=70" alt="电影《逆风追车》剧照，高架桥上疾驰的摄影车" loading="lazy" width="700" height="438"></div>
+          <div class="card-body">
+            <span class="tag">动作</span>
+            <h3>逆风追车</h3>
+            <p>一名退役救援司机卷入跨境走私案，全片以实拍追车为主。精京影业联合出品并承担后期统筹与宣发落地。</p>
+            <p class="meta">2025 · 院线电影 · 票房 7.2亿</p>
+          </div>
+        </article>
+        <article class="card work-card" data-type="剧情" data-name="第七次开麦">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=700&q=70" alt="电影《第七次开麦》剧照，主播直播间内的麦克风与补光灯" loading="lazy" width="700" height="438"></div>
+          <div class="card-body">
+            <span class="tag">剧情</span>
+            <h3>第七次开麦</h3>
+            <p>讲述一位失声歌手转型声音主播的故事，聚焦短视频时代的声音焦虑。影片由精京影业完整承担影视IP开发与制作。</p>
+            <p class="meta">2024 · 网络电影 · 播放 2.4亿</p>
+          </div>
+        </article>
+        <article class="card work-card" data-type="家庭" data-name="四季厨房">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1556909212-d5b604d0c90d?auto=format&fit=crop&w=700&q=70" alt="电影《四季厨房》剧照，老式厨房里冒着热气的灶台" loading="lazy" width="700" height="438"></div>
+          <div class="card-body">
+            <span class="tag">家庭</span>
+            <h3>四季厨房</h3>
+            <p>三代女性共用一间厨房，用四季餐桌串起一个家族的沉默与和解，是公司家庭温情题材的延续之作。</p>
+            <p class="meta">2025 · 院线电影 · 待映</p>
+          </div>
+        </article>
+      </div>
+      <p class="empty-note" id="emptyNote">没有找到匹配的影片，试试切换标签或缩短搜索关键词。</p>
+    </div>
+  </section>
+
+  <section id="process" aria-labelledby="processTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">制作流程</span>
+        <h2 id="processTitle">从一句故事梗概到定档上映</h2>
+        <p>精京影业把一部院线电影的诞生拆成六个可控阶段，每个阶段都有明确的交付物与评审节点，这也是我们对影视投资客户的核心承诺。</p>
+      </div>
+      <ol class="timeline">
+        <li><span>阶段 01</span><strong>故事立项与市场评估</strong><p>收到梗概后，精京影业的开发团队将在两周内完成市场同类片对比、受众画像与预算区间建议，出具立项评估意见。</p></li>
+        <li><span>阶段 02</span><strong>剧本开发与三轮评审</strong><p>编剧进入封闭创作，先后产出初稿、修改稿与拍摄本，每稿均由文学策划、制片人与发行代表共同投票。</p></li>
+        <li><span>阶段 03</span><strong>融资与主创锁定</strong><p>确定投资结构、制片预算与主演导演阵容，签署投资协议并启动筹备，合同条款与资金节点全部公开透明。</p></li>
+        <li><span>阶段 04</span><strong>拍摄执行与制片看板</strong><p>建组后按日更新拍摄进度、预算消耗与素材完成度，投资方可实时查看，异常情况四十八小时内响应。</p></li>
+        <li><span>阶段 05</span><strong>后期制作与技术审查</strong><p>剪辑、调色、声音与混录由精京影业统一调度，同时推进备案送审，保证成片以合规状态进入宣发周期。</p></li>
+        <li><span>阶段 06</span><strong>宣发定档与院线发行</strong><p>宣发方案与档期确定后，发行团队跟进排片沟通、点映口碑与路演落地，上映后按周提供票房与观众画像复盘。</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="news" class="alt-bg" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">影业动态</span>
+        <h2 id="newsTitle">精京影业近期资讯</h2>
+        <p>项目进展、行业观察与合作公告，持续更新。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?auto=format&fit=crop&w=700&q=70" alt="精京影业项目发布会现场，主创与出品方合影" loading="lazy" width="700" height="438"></div>
+          <div class="card-body">
+            <span class="tag">项目公告</span>
+            <h3>《四季厨房》完成后期混录</h3>
+            <p>12月初，精京影业主控影片《四季厨房》完成全部后期工序并提交技术审查，初步预计在明年春季档期与观众见面，具体定档时间将在排片沟通后公布。</p>
+            <p class="meta">2026年12月1日</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=700&q=70" alt="编剧在工作台前讨论剧本，桌上摊开分场剧本与笔记" loading="lazy" width="700" height="438"></div>
+          <div class="card-body">
+            <span class="tag">行业观察</span>
+            <h3>现实题材的回报周期正在变长</h3>
+            <p>精京影业开发部在内部复盘中提出，现实题材影片的票价弹性低于类型喜剧，但长尾版权价值更稳定。公司将在影视IP开发中提高分线发行的比重。</p>
+            <p class="meta">2026年11月18日</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-img"><img src="https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?auto=format&fit=crop&w=700&q=70" alt="影院大厅内的观众人群，正在排队换取电影票" loading="lazy" width="700" height="438"></div>
+          <div class="card-body">
+            <span class="tag">合作公告</span>
+            <h3>与三家院线达成联合发行协议</h3>
+            <p>精京影业宣布与三家区域性院线签署联合发行协议，覆盖二百余块银幕，为公司在中小成本院线电影发行环节提供更稳定的排片通道。</p>
+            <p class="meta">2026年10月27日</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">常见问题</span>
+        <h2 id="faqTitle">关于影视合作的常见疑问</h2>
+        <p>以下是投资人与创作者在接触精京影业时最常提出的问题，点击标题即可展开。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button">个人可以参与精京影业的电影投资制作发行项目吗？<span class="ico">+</span></button>
+          <div class="faq-a"><p>可以。精京影业对个人投资设有合规渠道，需以合格投资人身份参与，并提供项目立项书、制作预算表与发行预期说明。公司默认提供季度进度报告，项目结算后出具完整账目。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">提交一个故事梗概后多久会收到回复？<span class="ico">+</span></button>
+          <div class="faq-a"><p>开发团队在收到完整材料后十个工作日内给出初评意见，评价维度包括题材、完成度与市场匹配度。若通过初评，将进入面谈与剧本大纲阶段。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">精京影业主要承接哪些类型的项目？<span class="ico">+</span></button>
+          <div class="faq-a"><p>目前主攻现实题材剧情片、都市喜剧与家庭温情题材，同时保留动作类型的联合出品窗口。影视IP开发方面，公司更看重可延展性强的系列化故事。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">院线电影发行之后，版权如何分配？<span class="ico">+</span></button>
+          <div class="faq-a"><p>流媒体、电视与海外版权按投资协议约定的比例分配，精京影业作为发行方负责统一谈判与结算，并在每个版权窗口期结束后提供对账单。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">是否可以只购买精京影业的承制服务？<span class="ico">+</span></button>
+          <div class="faq-a"><p>可以。承制模式下，精京影业提供制片管理、拍摄执行与后期统筹，项目版权归委托方所有，公司按预算比例收取制作管理费。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="alt-bg" aria-labelledby="contactTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">合作联系</span>
+        <h2 id="contactTitle">与精京影业一起开始下一个项目</h2>
+        <p>无论你是持有故事的创作者、寻找标的的投资人，还是希望参与院线电影发行的合作方，都欢迎留下项目信息。精京影业将在三个工作日内联系你。</p>
+      </div>
+      <div class="split">
+        <div>
+          <h3>北京总部</h3>
+          <ul>
+            <li>地址：北京市朝阳区电影产业园精京影业大厦 11 层</li>
+            <li>项目合作：project@jingjingfilm.example</li>
+            <li>发行咨询：release@jingjingfilm.example</li>
+            <li>工作时间：周一至周五 09:30—18:30</li>
+          </ul>
+          <p>上海制作中心负责华东地区的拍摄筹备与后期对接，如需实地探班或观摩，请提前一周预约。</p>
+          <div class="engage">
+            <button class="mini-btn" id="shareBtn">📤 分享给合作伙伴</button>
+            <button class="mini-btn" id="askBtn">✉️ 投稿入口</button>
+          </div>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=70" alt="精京影业北京总部办公区，开放式会议桌上摆放剧本资料" loading="lazy" width="900" height="720">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>精京影业</h4>
+        <p>专注华语电影投资、制作与院线发行，提供影视IP开发、剧本孵化、拍摄制作、宣发上映与衍生授权的一体化服务，立足北京，面向全国观众。</p>
+      </div>
+      <div>
+        <h4>业务</h4>
+        <ul>
+          <li><a href="#business">影视IP开发</a></li>
+          <li><a href="#business">电影投资与制作</a></li>
+          <li><a href="#business">院线电影发行</a></li>
+          <li><a href="#business">衍生版权运营</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>了解</h4>
+        <ul>
+          <li><a href="#about">关于精京影业</a></li>
+          <li><a href="#works">作品片单</a></li>
+          <li><a href="#process">制作流程</a></li>
+          <li><a href="#news">影业动态</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">项目合作</a></li>
+          <li>北京 · 朝阳区电影产业园</li>
+          <li>project@jingjingfilm.example</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 精京影业 版权所有</span>
+      <span>电影投资制作发行 · 影视IP开发 · 院线发行服务</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var toggle=document.getElementById('navToggle');
+  var nav=document.getElementById('primaryNav');
+  toggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    toggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&window.innerWidth<=860){
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toastEl=document.getElementById('toast'),timer=null;
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('show');
+    clearTimeout(timer);
+    timer=setTimeout(function(){toastEl.classList.remove('show');},2200);
+  }
+
+  /* 点赞 */
+  var likeBtn=document.getElementById('likeBtn'),likeCount=document.getElementById('likeCount');
+  var baseLike=326;
+  likeBtn.addEventListener('click',function(){
+    var on=likeBtn.classList.toggle('liked');
+    likeBtn.setAttribute('aria-pressed',on?'true':'false');
+    likeCount.textContent=on?baseLike+1:baseLike;
+    toast(on?'感谢点赞，已记录你的支持':'已取消点赞');
+  });
+
+  /* 收藏 */
+  var saveBtn=document.getElementById('saveBtn'),saved=false;
+  saveBtn.addEventListener('click',function(){
+    saved=!saved;
+    saveBtn.classList.toggle('saved',saved);
+    saveBtn.setAttribute('aria-pressed',saved?'true':'false');
+    saveBtn.textContent=saved?'★ 已收藏':'☆ 收藏公司主页';
+    toast(saved?'已收藏精京影业主页':'已取消收藏');
+  });
+
+  /* 复制链接 */
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var url=location.href;
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){toast('链接已复制到剪贴板');},function(){toast('复制失败，请手动复制地址栏链接');});
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=url;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');toast('链接已复制到剪贴板');}catch(err){toast('复制失败，请手动复制');}
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click',function(){
+    toast('分享已就绪，可选择微信、微博或复制链接发给合作方');
+  });
+
+  /* 投稿入口 */
+  document.getElementById('askBtn').addEventListener('click',function(){
+    toast('投稿入口已开启：请将梗概发送至 project@jingjingfilm.example');
+  });
+
+  /* 作品筛选与搜索 */
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('.work-card');
+  var emptyNote=document.getElementById('emptyNote');
+  var searchInput=document.getElementById('workSearch');
+  var activeFilter='all';
+
+  function renderFilter(){
+    var kw=searchInput.value.trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var type=card.getAttribute('data-type');
+      var name=card.getAttribute('data-name').toLowerCase();
+      var text=card.textContent.toLowerCase();
+      var okType=(activeFilter==='all')||type===activeFilter;
+      var okKw=(kw==='')||name.indexOf(kw)>-1||text.indexOf(kw)>-1;
+      var show=okType&&okKw;
+      card.classList.toggle('hidden',!show);
+      if(show)visible++;
+    });
+    emptyNote.classList.toggle('show',visible===0);
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');});
+      chip.classList.add('active');
+      activeFilter=chip.getAttribute('data-filter');
+      renderFilter();
+    });
+  });
+  searchInput.addEventListener('input',renderFilter);
+  document.getElementById('searchBtn').addEventListener('click',function(){
+    renderFilter();
+    var n=document.querySelectorAll('.work-card:not(.hidden)').length;
+    toast(n>0?'共找到 '+n+' 部相关影片':'未找到匹配影片，请更换关键词');
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    toTop.classList.toggle('show',window.scrollY>500);
+  },{passive:true});
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
